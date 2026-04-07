@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Erica Somoza | Strategic Virtual Assistant & Graphic Designer</title>
+    
+    <!-- Neuton Font (Google Fonts) -->
+    <link href="https://fonts.googleapis.com/css2?family=Neuton:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+    
+    <style>
+        :root {
+            --bg: #FDFAF6;
+            --cream: #FAF1E6;
+            --sage: #E4EFE7;
+            --deep: #064420;
+        }
+        
+        body {
+            font-family: 'Neuton', serif;
+            background-color: var(--bg);
+            color: var(--deep);
+        }
+        
+        .dark body {
+            background-color: #064420;
+            color: #FAF1E6;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Neuton', serif;
+            font-weight: 700;
+        }
+        
+        .tab-active {
+            border-bottom: 4px solid #064420;
+            color: #064420;
+            font-weight: 700;
+        }
+        
+        .dark .tab-active {
+            border-bottom: 4px solid #E4EFE7;
+            color: #E4EFE7;
+        }
+        
+        .video-container video {
+            width: 100%;
+            max-height: 520px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(6, 68, 32, 0.15);
+        }
+        
+        .cta-btn {
+            background-color: #064420;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .cta-btn:hover {
+            background-color: #0a5c2e;
+            transform: translateY(-2px);
+        }
+        
+        .dark .cta-btn {
+            background-color: #E4EFE7;
+            color: #064420;
+        }
+    </style>
+</head>
+<body class="bg-[#FDFAF6] dark:bg-[#064420]">
+
+    <!-- HEADER -->
+    <header class="sticky top-0 z-50 bg-[#FDFAF6] dark:bg-[#064420] border-b border-[#E4EFE7]">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-[#064420] dark:bg-[#E4EFE7] rounded-2xl flex items-center justify-center text-white dark:text-[#064420] text-3xl font-bold">E</div>
+                <h1 class="text-3xl font-semibold tracking-tight">Erica Somoza</h1>
+            </div>
+            <nav class="hidden md:flex gap-8 text-lg">
+                <a href="#portfolio" class="hover:text-[#064420] dark:hover:text-[#E4EFE7]">Portfolio</a>
+                <a href="#about" class="hover:text-[#064420] dark:hover:text-[#E4EFE7]">About</a>
+                <a href="#contact" class="hover:text-[#064420] dark:hover:text-[#E4EFE7]">Contact</a>
+            </nav>
+            <button onclick="toggleDarkMode()" class="text-2xl">🌙</button>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="min-h-screen flex items-center bg-gradient-to-br from-[#FAF1E6] to-[#FDFAF6] dark:from-[#064420] dark:to-[#0a5c2e]">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <h1 class="text-6xl md:text-7xl font-semibold leading-tight">Strategic VA &amp; Graphic Designer</h1>
+                <p class="mt-6 text-2xl text-[#064420]/80 dark:text-[#E4EFE7]">I create calm systems and beautiful visuals that deliver results.</p>
+                <div class="mt-10 flex gap-4">
+                    <a href="https://calendly.com/eericasomoza/30min" target="_blank" 
+                       class="cta-btn px-10 py-5 rounded-3xl text-lg font-semibold">Free Strategy Call</a>
+                    <a href="assets/documents/erica-resume.pdf" download 
+                       class="border-2 border-[#064420] dark:border-[#E4EFE7] text-[#064420] dark:text-[#E4EFE7] px-10 py-5 rounded-3xl text-lg font-semibold">Download Resume</a>
+                </div>
+            </div>
+            <div>
+                <img src="assets/images/erica-photo.jpg" alt="Erica Somoza" class="rounded-3xl shadow-2xl w-full">
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO with TABS -->
+    <section id="portfolio" class="py-20 bg-[#FAF1E6] dark:bg-[#0a5c2e]">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-5xl font-semibold text-center mb-12 text-[#064420] dark:text-[#E4EFE7]">Portfolio</h2>
+
+            <!-- TAB BUTTONS -->
+            <div class="flex justify-center gap-8 border-b border-[#E4EFE7] mb-10">
+                <button onclick="showTab(0)" id="tab0" class="tab-active px-8 py-4 text-xl">BellyBelles Coffee</button>
+                <button onclick="showTab(1)" id="tab1" class="px-8 py-4 text-xl">Fitstop Fitness</button>
+                <button onclick="showTab(2)" id="tab2" class="px-8 py-4 text-xl">Product Marketing</button>
+            </div>
+
+            <!-- Tab 1: BellyBelles Coffee -->
+            <div id="content0" class="tab-content">
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <img src="assets/images/cafe-business-4.png" class="rounded-3xl shadow-md" alt="BellyBelles">
+                    <img src="assets/images/cafe-business-6.png" class="rounded-3xl shadow-md" alt="BellyBelles">
+                    <img src="assets/images/cafe-business-5.png" class="rounded-3xl shadow-md" alt="BellyBelles">
+                    <img src="assets/images/cafe-business-7.png" class="rounded-3xl shadow-md" alt="BellyBelles">
+                    <img src="assets/images/cafe-business-1.png" class="rounded-3xl shadow-md" alt="BellyBelles">
+                    <img src="assets/images/cafe-business-3.png" class="rounded-3xl shadow-md" alt="BellyBelles">
+                    <img src="assets/images/cafe-business-2.png" class="rounded-3xl shadow-md" alt="BellyBelles">
+                </div>
+            </div>
+
+            <!-- Tab 2: Fitstop Fitness -->
+            <div id="content1" class="tab-content hidden">
+                <div class="mb-12">
+                    <h3 class="text-2xl font-semibold mb-6 text-[#064420] dark:text-[#E4EFE7]">Social Media Reels</h3>
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="video-container"><video src="assets/videos/reel-4.mov" controls loop muted playsinline></video></div>
+                        <div class="video-container"><video src="assets/videos/short-form-video-1.mp4" controls loop muted playsinline></video></div>
+                        <div class="video-container"><video src="assets/videos/short-form-video-2.mp4" controls loop muted playsinline></video></div>
+                    </div>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <img src="assets/images/design-mock-up-for-shirt-1.png" class="rounded-3xl shadow-md" alt="Fitstop">
+                    <img src="assets/images/event-poster-9.png" class="rounded-3xl shadow-md" alt="Fitstop">
+                    <img src="assets/images/event-poster-5.png" class="rounded-3xl shadow-md" alt="Fitstop">
+                    <img src="assets/images/event-poster-3.png" class="rounded-3xl shadow-md" alt="Fitstop">
+                    <img src="assets/images/event-poster-11.png" class="rounded-3xl shadow-md" alt="Fitstop">
+                    <img src="assets/images/event-poster-10.png" class="rounded-3xl shadow-md" alt="Fitstop">
+                    <img src="assets/images/event-poster-4.png" class="rounded-3xl shadow-md" alt="Fitstop">
+                    <img src="assets/images/event-poster-6.png" class="rounded-3xl shadow-md" alt="Fitstop">
+                    <img src="assets/images/event-poster-7.png" class="rounded-3xl shadow-md" alt="Fitstop">
+                    <img src="assets/images/event-poster-8.png" class="rounded-3xl shadow-md" alt="Fitstop">
+                    <img src="assets/images/event-poster-2.png" class="rounded-3xl shadow-md" alt="Fitstop">
+                    <img src="assets/images/event-poster-1.png" class="rounded-3xl shadow-md" alt="Fitstop">
+                </div>
+            </div>
+
+            <!-- Tab 3: Product Marketing -->
+            <div id="content2" class="tab-content hidden">
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <img src="assets/images/product-9.png" class="rounded-3xl shadow-md" alt="Product">
+                    <img src="assets/images/product-10.png" class="rounded-3xl shadow-md" alt="Product">
+                    <img src="assets/images/product-11.png" class="rounded-3xl shadow-md" alt="Product">
+                    <img src="assets/images/product-14.png" class="rounded-3xl shadow-md" alt="Product">
+                    <img src="assets/images/product-17.png" class="rounded-3xl shadow-md" alt="Product">
+                    <img src="assets/images/product-5.png" class="rounded-3xl shadow-md" alt="Product">
+                    <img src="assets/images/product-12.png" class="rounded-3xl shadow-md" alt="Product">
+                    <img src="assets/images/product-1.png" class="rounded-3xl shadow-md" alt="Product">
+                    <img src="assets/images/product-15.png" class="rounded-3xl shadow-md" alt="Product">
+                    <img src="assets/images/product-7.png" class="rounded-3xl shadow-md" alt="Product">
+                    <img src="assets/images/product-2.png" class="rounded-3xl shadow-md" alt="Product">
+                    <img src="assets/images/product-3.png" class="rounded-3xl shadow-md" alt="Product">
+                    <img src="assets/images/product-4.png" class="rounded-3xl shadow-md" alt="Product">
+                    <img src="assets/images/product-6.png" class="rounded-3xl shadow-md" alt="Product">
+                    <img src="assets/images/product-8.png" class="rounded-3xl shadow-md" alt="Product">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OVERALL ANALYTICS -->
+    <section class="py-20 bg-[#FDFAF6] dark:bg-[#064420]">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-5xl font-semibold text-center mb-4 text-[#064420] dark:text-[#E4EFE7]">Proven Results</h2>
+            <p class="text-center text-xl text-[#064420]/70 dark:text-[#E4EFE7]/70 mb-12">Social Media Analytics (Last 30 Days)</p>
+            
+            <div class="grid md:grid-cols-3 lg:grid-cols-5 gap-8">
+                <div class="bg-[#FAF1E6] dark:bg-[#0a5c2e] p-6 rounded-3xl shadow-md text-center">
+                    <img src="assets/images/Views.png" class="mx-auto rounded-2xl" alt="Views">
+                    <p class="mt-4 font-semibold text-[#064420] dark:text-[#E4EFE7]">Page Views</p>
+                </div>
+                <div class="bg-[#FAF1E6] dark:bg-[#0a5c2e] p-6 rounded-3xl shadow-md text-center">
+                    <img src="assets/images/Viewers.png" class="mx-auto rounded-2xl" alt="Viewers">
+                    <p class="mt-4 font-semibold text-[#064420] dark:text-[#E4EFE7]">Viewers</p>
+                </div>
+                <div class="bg-[#FAF1E6] dark:bg-[#0a5c2e] p-6 rounded-3xl shadow-md text-center">
+                    <img src="assets/images/Interactions.png" class="mx-auto rounded-2xl" alt="Interactions">
+                    <p class="mt-4 font-semibold text-[#064420] dark:text-[#E4EFE7]">Content Interactions</p>
+                </div>
+                <div class="bg-[#FAF1E6] dark:bg-[#0a5c2e] p-6 rounded-3xl shadow-md text-center">
+                    <img src="assets/images/Visits.png" class="mx-auto rounded-2xl" alt="Visits">
+                    <p class="mt-4 font-semibold text-[#064420] dark:text-[#E4EFE7]">Facebook Visits</p>
+                </div>
+                <div class="bg-[#FAF1E6] dark:bg-[#0a5c2e] p-6 rounded-3xl shadow-md text-center">
+                    <img src="assets/images/Link clicks.png" class="mx-auto rounded-2xl" alt="Link Clicks">
+                    <p class="mt-4 font-semibold text-[#064420] dark:text-[#E4EFE7]">Link Clicks</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="py-20 bg-[#E4EFE7] dark:bg-[#0a5c2e]">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-5xl font-semibold mb-8 text-[#064420] dark:text-[#E4EFE7]">Hi, I'm Erica 👋</h2>
+            <p class="text-xl max-w-3xl text-[#064420]/90 dark:text-[#E4EFE7]/90">Detail-oriented Virtual Assistant with 2+ years experience in operations, CRM management, and digital marketing. I also create high-converting social content and marketing materials for local businesses and fitness centres.</p>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-20 bg-[#064420] text-white text-center">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-5xl font-semibold mb-6">Let's work together</h2>
+            <a href="https://calendly.com/eericasomoza/30min" target="_blank" 
+               class="inline-block bg-white text-[#064420] px-12 py-6 rounded-3xl text-xl font-semibold">Book Your Free Strategy Call</a>
+        </div>
+    </section>
+
+    <script>
+        function showTab(n) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById('content' + n).classList.remove('hidden');
+            
+            document.querySelectorAll('button[id^="tab"]').forEach(btn => btn.classList.remove('tab-active'));
+            document.getElementById('tab' + n).classList.add('tab-active');
+        }
+
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+        }
+
+        // Default tab
+        window.onload = () => showTab(0);
+    </script>
+</body>
+</html>
